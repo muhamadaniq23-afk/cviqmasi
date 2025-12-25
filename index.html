@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>My Portfolio</title>
+    <!-- Font Awesome CDN for social icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        :root {
+            --navy: #001f3f;
+            --navy-light: #0a3d7a;
+            --white: #f8f9fa;
+            --accent: #4da6ff;
+            --gray: #6c757d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--white);
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+            /* offset for fixed header */
+            padding-top: 70px;
+        }
+
+        /* Navbar Styles */
+        header {
+            background-color: var(--navy);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            height: 70px;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+            max-width: 1200px;
+            height: 70px;
+            margin: 0 auto;
+        }
+
+        .logo,
+        .logo1 {
+            color: var(--white);
+            font-size: 1.4rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            display: inline-block;
+            line-height: 1;
+            padding: 0;
+            height: auto;
+            vertical-align: middle;
+            margin-top: 0;
+        }
+
+        .logo:hover {
+            color: var(--accent);
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+            position: relative;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            bottom: 0;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+
+        .hamburger div {
+            width: 25px;
+            height: 3px;
+            background-color: var(--white);
+            margin: 5px;
+            transition: all 0.3s ease;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 80vh;
+            min-height: 520px;
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            z-index: 1;
+            margin-left: 5%;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0;
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 3px solid var(--accent);
+            animation: typing 3.5s steps(40, end) forwards 0.3s, blink-caret 0.75s step-end infinite 0.3s;
+            max-width: 0;
+        }
+
+        @keyframes typing {
+            from {
+                max-width: 0;
+                opacity: 1;
+            }
+
+            to {
+                max-width: 100%;
+                opacity: 1;
+            }
+        }
+
+        @keyframes blink-caret {
+
+            from,
+            to {
+                border-color: transparent
+            }
+
+            50% {
+                border-color: var(--accent);
+            }
+        }
+
+        .hero-btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: var(--white);
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s ease forwards 0.6s;
+        }
+
+        .hero-btn:hover {
+            background-color: var(--white);
+            color: var(--navy);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* About Section */
+        .section {
+            padding: 4.5rem 5%;
+            max-width: 1100px;
+            margin: 0 auto;
+            scroll-margin-top: 90px; /* ensures anchors are not hidden under fixed header */
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--navy);
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .about-img {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.5s ease;
+        }
+
+        .about-img:hover {
+            transform: translateY(-10px);
+        }
+
+        .about-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: all 0.5s ease;
+        }
+
+        .about-img:hover img {
+            transform: scale(1.05);
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--navy);
+        }
+
+        .about-text p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .skill {
+            background-color: var(--navy);
+            color: var(--white);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .skill:hover {
+            background-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .education-content {
+        display: flex;
+        align-items: center;
+        gap: 3rem;
+        max-width: 1200px;
+        margin: 0 auto;
+        margin-bottom: 3rem;
+            }
+
+        .education-img {
+        flex: none;
+        border-radius: 10px;
+        overflow: hidden;
+        transition: all 0.5s ease;
+        max-width: 150px;
+        margin: 0 auto;
+        }
+
+        .education-img:hover {
+        transform: translateY(-10px);
+        }
+
+        .education-img img {
+        width: 100px;
+        height: auto;
+        display: block;
+        transition: all 0.5s ease;
+        }
+
+        .education-img:hover img {
+        transform: scale(1.05);
+        }
+
+        .education-text {
+        flex: 1;
+        }
+
+        .education-text h3 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        color: var(--navy);
+        position: relative;
+        display: inline-block;
+        }
+
+        .education-text p {
+        font-style: italic;
+        color: var(--gray);
+        font-size: 1.1rem;
+        }
+
+        .organization-content {
+        display: flex;
+        align-items: center;
+        gap: 3rem;
+        max-width: 1200px;
+        margin: 0 auto;
+        margin-bottom: 3rem;
+            }
+
+        .organization-img {
+        flex: none;
+        border-radius: 10px;
+        overflow: hidden;
+        transition: all 0.5s ease;
+        max-width: 150px;
+        margin: 0 auto;
+        }
+
+        .organization-img:hover {
+        transform: translateY(-10px);
+        }
+
+        .organization-img img {
+        width: 100px;
+        height: auto;
+        display: block;
+        transition: all 0.5s ease;
+        }
+
+        .organization-img:hover img {
+        transform: scale(1.05);
+        }
+
+        .organization-text {
+        flex: 1;
+        }
+
+        .organization-text h3 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        color: var(--navy);
+        position: relative;
+        display: inline-block;
+        }
+
+        .organization-text p {
+        font-style: italic;
+        color: var(--gray);
+        font-size: 1.1rem;
+        }
+
+        .experience-content {
+        display: flex;
+        align-items: center;
+        gap: 3rem;
+        max-width: 1200px;
+        margin: 0 auto;
+        margin-bottom: 3rem;
+            }
+
+        .experience-img {
+        flex: none;
+        border-radius: 10px;
+        overflow: hidden;
+        transition: all 0.5s ease;
+        max-width: 150px;
+        margin: 0 auto;
+        }
+
+        .experience-img:hover {
+        transform: translateY(-10px);
+        }
+
+        .experience-img img {
+        width: 100px;
+        height: auto;
+        display: block;
+        transition: all 0.5s ease;
+        }
+
+        .experience-img:hover img {
+        transform: scale(1.05);
+        }
+
+        .experience-text {
+        flex: 1;
+        }
+
+        .experience-text h3 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        color: var(--navy);
+        position: relative;
+        display: inline-block;
+        }
+
+        .experience-text p {
+        font-style: italic;
+        color: var(--gray);
+        font-size: 1.1rem;
+        }
+
+        .business-owner-content {
+        display: flex;
+        align-items: center;
+        gap: 3rem;
+        max-width: 1200px;
+        margin: 0 auto;
+        margin-bottom: 3rem;
+            }
+
+        .business-owner-img {
+        flex: none;
+        border-radius: 10px;
+        overflow: hidden;
+        transition: all 0.5s ease;
+        max-width: 150px;
+        margin: 0 auto;
+        }
+
+        .business-owner-img:hover {
+        transform: translateY(-10px);
+        }
+
+        .business-owner-img img {
+        width: 100px;
+        height: auto;
+        display: block;
+        transition: all 0.5s ease;
+        }
+
+        .business-owner-img:hover img {
+        transform: scale(1.05);
+        }
+
+        .business-owner-text {
+        flex: 1;
+        }
+
+        .business-owner-text h3 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        color: var(--navy);
+        position: relative;
+        display: inline-block;
+        }
+
+        .business-owner-text p {
+        font-style: italic;
+        color: var(--gray);
+        font-size: 1.1rem;
+        }
+
+        .experience h2 {
+            text-align: center;
+            color: var(--navy);
+        }
+
+        /* Business Projects Section */
+        .business-projects-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        .business-item {
+            text-align: center;
+            max-width: 300px;
+        }
+
+        .business-item img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .business-item img:hover {
+            transform: scale(1.05);
+        }
+
+        .business-item h3 {
+            font-size: 1.5rem;
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+        }
+
+
+        /* Portfolio Section */
+        .portfolio {
+            background-color: #f8f9fa;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        .portfolio-item {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+            background-color: white;
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .portfolio-img {
+            height: 180px;
+            overflow: hidden;
+        }
+
+        .image-container {
+            display: flex;
+            width: 500%; /* 5 images, so 500% width */
+            height: 100%;
+            transition: transform 0.5s ease;
+        }
+
+        .image-container img {
+            width: 20%; /* Each image takes 20% of the container width */
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .portfolio-item:hover .image-container {
+            transform: translateX(-20%); /* Slide to show the second image */
+        }
+
+        .portfolio-info {
+            padding: 1.25rem 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .portfolio-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--navy);
+        }
+
+        .portfolio-info p {
+            color: var(--gray);
+            margin-bottom: 1rem;
+        }
+
+        .portfolio-tags span {
+            display: inline-block;
+            background-color: var(--navy-light);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .portfolio-link {
+            display: inline-block;
+            margin-top: 1rem;
+            color: var(--accent);
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .portfolio-link:hover {
+            color: var(--navy);
+        }
+
+        /* Layout tweaks for text-only project items (e.g. Videography) */
+        .portfolio-item--text {
+            min-height: 180px; /* smaller height for text-only card */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .portfolio-item--text .portfolio-info {
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .project-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            align-items: center;
+            margin-top: 0.5rem;
+        }
+
+        .project-links a.portfolio-project-link {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: var(--navy);
+            color: var(--white);
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: background 0.2s ease, transform 0.12s ease;
+        }
+
+        .project-links a.portfolio-project-link:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+            color: var(--navy);
+        }
+
+        /* Contact Section */
+        .contact {
+            background-color: var(--navy);
+            color: var(--white);
+        }
+
+        .contact h2,
+        .contact h3 {
+            color: var(--white);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+
+        .contact-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-info p {
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+
+        .contact-details {
+            margin-top: 2rem;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .contact-detail i {
+            margin-right: 1rem;
+            color: var(--accent);
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border: none;
+            border-radius: 5px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+        }
+
+        .contact-form textarea {
+            height: 150px;
+            resize: none;
+        }
+
+        .contact-form button {
+            background-color: var(--accent);
+            color: var(--white);
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .contact-form button:hover {
+            background-color: var(--white);
+            color: var(--navy);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--navy);
+            color: var(--white);
+            text-align: center;
+            padding: 3rem 0;
+            position: relative;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background-color: var(--navy);
+            color: var(--white);
+            border-radius: 50%;
+            margin: 0 0.75rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            background-color: var(--accent);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInLeft {
+            from { opacity: 0; transform: translateX(-20px); }
+            to   { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0.96); opacity: 0; }
+            60% { transform: scale(1.02); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Utility animation classes applied when element becomes visible */
+        .anim-fade-up { opacity: 0; transform: translateY(20px); }
+        .anim-fade-left { opacity: 0; transform: translateX(-20px); }
+        .anim-pop { opacity: 0; transform: scale(0.98); }
+
+        .is-visible.anim-fade-up { animation: fadeInUp 0.8s cubic-bezier(.2,.9,.2,1) forwards; }
+        .is-visible.anim-fade-left { animation: fadeInLeft 0.8s cubic-bezier(.2,.9,.2,1) forwards; }
+        .is-visible.anim-pop { animation: pop 0.5s cubic-bezier(.2,.9,.2,1) forwards; }
+
+        /* Stagger container: children with data-stagger will animate in sequence */
+        .stagger > * { opacity: 0; transform: translateY(8px); }
+        .stagger.is-visible > * { animation: fadeInUp 0.6s cubic-bezier(.2,.9,.2,1) forwards; }
+        .stagger.is-visible > *:nth-child(1) { animation-delay: 0.08s; }
+        .stagger.is-visible > *:nth-child(2) { animation-delay: 0.16s; }
+        .stagger.is-visible > *:nth-child(3) { animation-delay: 0.24s; }
+        .stagger.is-visible > *:nth-child(4) { animation-delay: 0.32s; }
+
+        /* Card hover polish */
+        .portfolio-item { will-change: transform, box-shadow; }
+        .portfolio-item img { transition: transform 0.45s ease; }
+        .portfolio-item:hover img { transform: scale(1.06); }
+
+        /* Micro interactions for links */
+        a.portfolio-link, a.portfolio-project-link { transition: transform 0.12s ease, box-shadow 0.12s ease; }
+        a.portfolio-project-link:active { transform: translateY(1px) scale(0.995); }
+
+        /* Subtle background stripe for sections to create visual separation */
+        .section--alt { background: linear-gradient(180deg, rgba(0,0,0,0.02), transparent); }
+
+        /* Dropdown Menu Styles */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropbtn {
+            cursor: pointer;
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 0;
+            display: inline-block;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: var(--navy);
+            min-width: 180px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            border-radius: 5px;
+            z-index: 1001;
+            top: 40px;
+            /* Moved slightly up to align with other nav items */
+            left: 0;
+        }
+
+        .dropdown-content li {
+            margin: 0;
+        }
+
+        .dropdown-content li a {
+            color: var(--white);
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+        }
+
+        .dropdown-content li a:hover {
+            background-color: var(--accent);
+            color: var(--navy);
+        }
+
+        /* Show dropdown on hover for desktop */
+        @media (min-width: 769px) {
+            .dropdown:hover .dropdown-content {
+                display: block;
+            }
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .navbar { padding: 0 1rem; }
+
+            /* Full-screen mobile menu overlay */
+            .nav-links {
+                position: fixed;
+                right: -100%;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background-color: var(--navy);
+                flex-direction: column;
+                align-items: center;
+                padding: 2.5rem 1.5rem;
+                transition: right 0.35s cubic-bezier(.2,.9,.2,1);
+            }
+
+            .nav-links.active { right: 0; }
+
+            .nav-links li { margin: 1.1rem 0; }
+
+            .hamburger { display: block; }
+
+            .hamburger.active div:nth-child(1) { transform: rotate(-45deg) translate(-5px, 6px); }
+            .hamburger.active div:nth-child(2) { opacity: 0; }
+            .hamburger.active div:nth-child(3) { transform: rotate(45deg) translate(-5px, -6px); }
+
+            .hero h1 { font-size: 2.25rem; }
+
+            .hero p {
+                font-size: 1rem;
+                white-space: normal;
+                border-right: none;
+                max-width: none;
+            }
+
+            .about-content { flex-direction: column; gap: 2rem; }
+            .portfolio-grid { gap: 1rem; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <header>
+        <nav class="navbar">
+            <a href="#" class="logo">My<span>Portfolio</span></a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#organization">Organization</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#business-owner">Business Owner</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Hi, I'm <span>Muansais</span></h1>
+            <p>English Teacher, IT Support, IT Network, Photographer, Videographer, Designer, and Student</p>
+            <a href="#portfolio" class="hero-btn">View My Work</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="section-title">
+            <h2>About Me</h2>
+        </div>
+        <div class="about-content">
+            <div class="about-img animate delay-1">
+                <img src="m.jpg"
+                    alt="Professional headshot of a web developer in a casual setting, wearing glasses and smiling" />
+            </div>
+            <div class="about-text animate delay-2">
+                <h3>Muansais</h3>
+                <p> Hello, I am an English teacher at SMP AL-AZHAR Pohjentrek. I am confident and creative, highly
+                    motivated, independent, and experienced in other fields, namely media and digital. I am oriented in
+                    the field of Network and Computer, and have a deep understanding of Photography, Videography, and
+                    the latest technology. I have a "get it done" attitude without sacrificing quality. I am a hard
+                    worker and ambitious with a high level of curiosity.</p>
+                <p>On the other hand, I also work freelance as a driver, graphic designer, photographer, videographer,
+                    and have some knowledge of the world of web development. Every day, I'm busy teaching, managing
+                    networks, and learning.</p>
+
+                <div class="skills">
+                    <span class="skill">Teaching</span>
+                    <span class="skill">Ms. Office</span>
+                    <span class="skill">Photo Shop</span>
+                    <span class="skill">Corel Draw</span>
+                    <span class="skill">Network Engineering</span>
+                    <span class="skill">Computer Engineering</span>
+                    <span class="skill">Management</span>
+                    <span class="skill">Web Development</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- Education Section -->
+<section class="section education" id="education">
+    <div class="section-title">
+        <h2>Education</h2>
+    </div>
+    <div class="education-content">
+        <div class="education-img animate delay-1">
+            <img src="skensa.png" alt="Education related image" />
+        </div>
+        <div class="education-text animate delay-2">
+            <h3>SMK Negeri 1 Pasuruan / Teknik Komputer Jaringan / 2017-2020</h3>
+            <p><em>Graduated in Computer Science, focusing on network engineering and digital media.</em></p>
+        </div>
+    </div>
+
+    <div class="education-content">
+        <div class="education-img animate delay-3">
+            <img src="uniwara.jpeg" alt="University image" />
+        </div>
+        <div class="education-text animate delay-4">
+            <h3>Universitas PGRI Wiranegara / English Education / 2020-2024</h3>
+            <p><em>Graduated with a Bachelor's in English Education from Uniwara University.</em></p>
+        </div>
+    </div>
+
+    <div class="education-content">
+        <div class="education-img animate delay-3">
+            <img src="uii.webp" alt="University image" />
+        </div>
+        <div class="education-text animate delay-4">
+            <h3>Universitas Islam Internasional Dalwa/ Islamic Education Management / 2025-Now</h3>
+            <p><em>Student of Islamic Education Management from UII Dalwa University.</em></p>
+        </div>
+    </div>
+</section>
+
+<!-- Organization Section -->
+<section class="section organization" id="organization">
+    <div class="section-title">
+        <h2>Organization</h2>
+    </div>
+    <div class="organization-content">
+        <div class="organization-img animate delay-1">
+            <img src="esa.jpeg" alt="Organization related image" />
+        </div>
+        <div class="organization-text animate delay-2">
+            <h3>English Student Association (ESA) </h3>
+            <p><em>as a Media of English</em></p>
+        </div>
+    </div>
+
+    <div class="organization-content">
+        <div class="organization-img animate delay-3">
+            <img src="mapaladewa.jpg" alt="Organization image" />
+        </div>
+        <div class="organization-text animate delay-4">
+            <h3>Mahasiswa Pecinta Alam Ki Hajar Dewantara (Mapaladewa)</h3>
+            <p><em>as a Inventory</em></p>
+        </div>
+    </div>
+
+    <div class="organization-content">
+        <div class="organization-img animate delay-5">
+            <img src="bem.jpg" alt="BEM Uniawara image" />
+        </div>
+        <div class="organization-text animate delay-6">
+            <h3>Badan Ekesekutif Mahasiswa Uniawara (BEM Uniwara)</h3>
+            <p><em>as a Ministry of Home Affairs</em></p>
+        </div>
+    </div>
+</section>
+
+<!-- Experience Section -->
+<section class="section experience" id="experience">
+    <div class="section-title">
+        <h2>Experience</h2>
+    </div>
+    <div class="experience-content">
+        <div class="experience-img animate delay-1">
+            <img src="m.jpg" alt="Experience image" />
+        </div>
+        <div class="experience-text animate delay-2">
+            <h3>Private English  Teacher / 2021</h3>
+            <p><em>Offered private tutoring in English and other subjects, providing personalized education to individual students.</em></p>
+        </div>
+    </div>
+
+    <div class="experience-content">
+        <div class="experience-img animate delay-3">
+            <img src="broadcast.jpeg    " alt="Experience image" />
+        </div>
+        <div class="experience-text animate delay-4">
+            <h3>Broadcaster at CLCP Uniwara / 2021-2024</h3>
+            <p><em>Handled broadcasting activities for the campus radio station, managing content and on-air presentations.</em></p>
+        </div>
+    </div>
+
+    <div class="experience-content">
+        <div class="experience-img animate delay-5">
+            <img src="opl.jpeg" alt="Experience image" />
+        </div>
+        <div class="experience-text animate delay-6">
+            <h3>Operator Lembaga / 2021-2022</h3>
+            <p><em>Managed operations for an educational institution, coordinating administrative tasks and support services.</em></p>
+        </div>
+    </div>
+
+    <div class="experience-content">
+        <div class="experience-img animate delay-7">
+            <img src="pmm.jpeg" alt="Experience image" />
+        </div>
+        <div class="experience-text animate delay-8">
+            <h3>Domestic Student Exchange PMM II to Universitas Bandar Lampung / 2022-2023</h3>
+            <p><em>Participated in a student exchange program, gaining experience in different educational environments and cultural exchanges.</em></p>
+        </div>
+    </div>
+
+    <div class="experience-content">
+        <div class="experience-img animate delay-9">
+            <img src="kebab.jpeg" alt="Experience image" />
+        </div>
+        <div class="experience-text animate delay-10">
+            <h3>Crew Outlet at Kebab BabaRafi Pasuruan / 2023</h3>
+            <p><em>Provided customer service and assisted in daily operations at a kebab restaurant outlet.</em></p>
+        </div>
+    </div>
+
+    <div class="experience-content">
+        <div class="experience-img animate delay-11">
+            <img src="smp.jpeg" alt="Experience image" />
+        </div>
+        <div class="experience-text animate delay-12">
+            <h3>English Teacher at SMP AL-AZHAR Pohjentrek / 2024-Present</h3>
+            <p><em>Teaching English language to junior high school students, developing lesson plans, and assessing student progress.</em></p>
+        </div>
+    </div>
+
+    <div class="experience-content">
+        <div class="experience-img animate delay-13">
+            <img src="pondok.jpeg" alt="Experience image" />
+        </div>
+        <div class="experience-text animate delay-14">
+            <h3>Teacher at Roudlotussalamah Islamic Boarding School / 2024-Present</h3>
+            <p><em>Teaching religion and other subjects at an Islamic boarding school, fostering student development in a holistic environment.</em></p>
+        </div>
+    </div>
+
+    <div class="experience-content">
+        <div class="experience-img animate delay-15">
+            <img src="gd 2 (2).jpeg" alt="Experience image" />
+        </div>
+        <div class="experience-text animate delay-16">
+            <h3>IT Support and Network Engineer / 2024-2025</h3>
+            <p><em>Providing IT support and network engineering services, managing systems and infrastructure.</em></p>
+        </div>
+    </div>
+
+    <div class="section-title">
+        <h2>Freelance</h2>
+    </div>
+
+    <div class="experience-content">
+        <div class="experience-img animate delay-17">
+            <img src="grab.jpeg" alt="Freelance image" />
+        </div>
+        <div class="experience-text animate delay-18">
+            <h3>Driver / 2022-Present</h3>
+            <p><em>Providing transportation services as a freelance driver for various clients and events.</em></p>
+        </div>
+    </div>
+
+    <div class="experience-content">
+        <div class="experience-img animate delay-19">
+            <img src="gd.jpeg" alt="Freelance image" />
+        </div>
+        <div class="experience-text animate delay-20">
+            <h3>Graphic Designer / 2018-Present</h3>
+            <p><em>Creating graphic designs for clients, including logos, posters, and digital media.</em></p>
+        </div>
+    </div>
+
+    <div class="experience-content">
+        <div class="experience-img animate delay-21">
+            <img src="fg.jpeg" alt="Freelance image" />
+        </div>
+        <div class="experience-text animate delay-22">
+            <h3>Photographer / 2023-Present</h3>
+            <p><em>Capturing professional photographs for events, portraits, and commercial projects.</em></p>
+        </div>
+    </div>
+
+    <div class="experience-content">
+        <div class="experience-img animate delay-23">
+            <img src="vg.jpeg" alt="Freelance image" />
+        </div>
+        <div class="experience-text animate delay-24">
+            <h3>Videographer / 2023-Present</h3>
+            <p><em>Producing and editing videos for clients, including promotional content and events.</em></p>
+        </div>
+    </div>
+
+    <div class="experience-content">
+        <div class="experience-img animate delay-25">
+            <img src="oplive.jpeg" alt="Freelance image" />
+        </div>
+        <div class="experience-text animate delay-26">
+            <h3>Operator Live Stream / 2023-Present</h3>
+            <p><em>Managing live streaming operations for events and broadcasts.</em></p>
+        </div>
+    </div>
+
+    <div class="experience-content">
+        <div class="experience-img animate delay-27">
+            <img src="comp.jpeg" alt="Freelance image" />
+        </div>
+        <div class="experience-text animate delay-28">
+            <h3>Computer Engineer / 2020-Present</h3>
+            <p><em>Providing computer engineering services, including hardware and software solutions.</em></p>
+        </div>
+    </div>
+
+    <div class="experience-content">
+        <div class="experience-img animate delay-29">
+            <img src="bo.jpeg" alt="Freelance image" />
+        </div>
+        <div class="experience-text animate delay-30">
+            <h3>Business Owner / 2021-Present</h3>
+            <p><em>Managing and operating a personal business venture.</em></p>
+        </div>
+    </div>
+
+    <div class="experience-content">
+        <div class="experience-img animate delay-31">
+            <img src="web.jpeg" alt="Freelance image" />
+        </div>
+        <div class="experience-text animate delay-32">
+            <h3>Web Developer / 2024-Present</h3>
+            <p><em>Providing web development services, creating websites and web applications for clients.</em></p>
+        </div>
+    </div>
+
+<!-- Business Owner Section -->
+<section class="section business-owner" id="business-owner">
+    <div class="section-title">
+        <h2>Business Owner</h2>
+    </div>
+    <div class="business-projects-content">
+        <div class="business-item animate delay-1">
+            <img src="ms.webp" alt="Muansais Store image" />
+            <h3>Muansais Store</h3>
+            <p>Providing software</p>
+        </div>
+        <div class="business-item animate delay-2">
+            <img src="mp.jpeg" alt="Muansais Projects image" />
+            <h3>Muansais Projects</h3>
+            <p>Providing photography, videography, and design services, as well as website development</p>
+        </div>
+        <div class="business-item animate delay-3">
+            <img src="aliflamro.jpeg" alt="Alif Lam Ro' image" />
+            <h3>Alif Lam Ro'</h3>
+            <p>Providing custom t-shirt making, and selling various fashion items</p>
+        </div>
+    </div>
+</section>
+
+    <!-- Portfolio Section -->
+    <section class="section portfolio" id="portfolio">
+        <div class="section-title">
+            <h2>My Portfolio</h2>
+        </div>
+        <div class="portfolio-grid">
+            <!-- Project 1 -->
+            <div class="portfolio-item animate delay-1" id="teaching">
+                <div class="portfolio-img">
+                    <div class="image-container">
+                        <img src="guru1.jpeg" alt="Image 1">
+                        <img src="guru2.jpeg" alt="Image 2">
+                        <img src="fg3.jpeg" alt="Image 3">
+                        <img src="uniwara.jpeg" alt="Image 4">
+                        <img src="videografi.jpg" alt="Image 5">
+                    </div>
+                </div>
+                <div class="portfolio-info">
+                    <h3>Teaching</h3>
+                    <p>English Teacher and Religion Teacher
+                    </p>
+                    <div class="portfolio-tags">
+                        <span>English</span>
+                        <span>Education</span>
+                        <span>Classroom</span>
+                    </div>
+                    <a href="#" class="portfolio-link">View Project</a>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="portfolio-item animate delay-2">
+                <div class="portfolio-img">
+                    <div class="image-container">
+                        <img src="gd (1).jpeg" alt="Image 1">
+                        <img src="gd (2).jpeg" alt="Image 2">
+                        <img src="network-support.jpeg" alt="Image 3">
+                        <img src="videografi.jpg" alt="Image 4">
+                        <img src="m.jpg" alt="Image 5">
+                    </div>
+                </div>
+                <div class="portfolio-info">
+                    <h3>Graphic Design </h3>
+                    <p>Make your graphic here</p>
+                    <div class="portfolio-tags">
+                        <span>Corel Draw</span>
+                        <span>Photo Shop</span>
+                        <span>Canva</span>
+                    </div>
+                    <a href="#" class="portfolio-link">View Project</a>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="portfolio-item animate delay-3">
+                <div class="portfolio-img">
+                    <div class="image-container">
+                        <img src="fg1.jpeg" alt="Image 1">
+                        <img src="fg3.jpeg" alt="Image 2">
+                        <img src="gd.jpeg" alt="Image 3">
+                        <img src="m.jpg" alt="Image 4">
+                        <img src="network-support.jpeg" alt="Image 5">
+                    </div>
+                </div>
+                <div class="portfolio-info">
+                    <h3>Photography</h3>
+                    <p>A productivity application for teams to organize, prioritize, and track work progress.</p>
+                    <div class="portfolio-tags">
+                        <span>Cannon 1300d</span>
+                        <span>Sony A6400</span>
+                        <span>Cannon 1500d</span>
+                    </div>
+                    <a href="#" class="portfolio-link">View Project</a>
+                </div>
+            </div>
+
+            <!-- Project 4 -->
+            <div class="portfolio-item animate delay-4">
+                <div class="portfolio-img">
+                    <div class="image-container">
+                        <img src="gd 2 (2).jpeg" alt="Image 1">
+                        <img src="gd 2 (1).jpeg" alt="Image 2">
+                    </div>
+                </div>
+                <div class="portfolio-info">
+                    <h3>IT Network/IT Support</h3>
+                    <p>Experienced in network engineering and IT support, managing computer systems and infrastructure.</p>
+                    <div class="portfolio-tags">
+                        <span>Network Engineering</span>
+                        <span>Computer Engineering</span>
+                        <span>Management</span>
+                    </div>
+                    <a href="#" class="portfolio-link">View Project</a>
+                </div>
+            </div>
+
+            <!-- Project 5 (Videography) - show only clickable text links -->
+            <div class="portfolio-item animate delay-5 portfolio-item--text">
+                <div class="portfolio-info">
+                    <h3>Videography</h3>
+                    <div class="project-links">
+                        <a href="https://www.youtube.com/watch?v=YE_6QKv3ZwE&t=97s" class="portfolio-project-link">Project 1</a>
+                        <a href="https://www.youtube.com/watch?v=QsSA2t00V90" class="portfolio-project-link">Project 2</a>
+                        <a href="https://www.youtube.com/watch?v=X0tuPBhkxFc" class="portfolio-project-link">Project 3</a>
+                        <a href="https://www.youtube.com/watch?v=zHVAvUpiPqE" class="portfolio-project-link">Project 4</a>
+                        <a href="https://www.youtube.com/watch?v=uBJpKg4PE9I&t=51s" class="portfolio-project-link">Project 5</a>
+                        <a href="https://www.tiktok.com/@wartabromo/video/7552709634570652940?is_from_webapp=1&sender_device=pc" class="portfolio-project-link">Project 6</a>
+                        <a href="https://vt.tiktok.com/ZSyXefPPN/" class="portfolio-project-link">Project 7</a>
+                        <a href="https://vt.tiktok.com/ZSyX8Kaqp/" class="portfolio-project-link">Project 8</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact" id="contact">
+        <div class="section-title">
+            <h2>Get In Touch</h2>
+        </div>
+        <div class="contact-container">
+            <div class="contact-info animate delay-1">
+                <h3>Contact Information</h3>
+                <p>Feel free to reach out for collaborations or just a friendly hello!</p>
+
+                <div class="contact-details">
+                    <div class="contact-detail">
+                        <i class="fas fa-envelope"></i>
+                        <span>muhamadaniq23@gmail.com</span>
+                    </div>
+                    <div class="contact-detail">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Pasuruan, ID</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form animate delay-2">
+                <form>
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Email" required>
+                    <input type="text" placeholder="Subject">
+                    <textarea placeholder="Your Message"></textarea>
+                    <button type="submit">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="social-links">
+            <a href="https://www.facebook.com/profile.php?id=100004895387232&mibextid=rS40aB7S9Ucbxw6v" title="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+            <a href="https://www.instagram.com/iqmasi/" title="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+            <a href="https://www.linkedin.com/in/moch-aniq-saiful-islam-133a6b264?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" title="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+            <a href="https://www.tiktok.com/@fgalunalunpasuruan" title="Tiktok"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+        <p>&copy; 2025 My Portfolio. All rights reserved.</p>
+    </footer>
+
+    <!-- Font Awesome for icons -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <!-- JavaScript -->
+    <script>
+        // Mobile Menu Toggle (better UX: prevent body scroll when open)
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+
+        function toggleMobileMenu() {
+            const opened = hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+            document.body.classList.toggle('no-scroll', opened);
+        }
+
+        hamburger.addEventListener('click', toggleMobileMenu);
+
+        // Close mobile menu when clicking a link (also for internal project links)
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+                document.body.classList.remove('no-scroll');
+            });
+        });
+
+        // Smooth scrolling for anchor links (fallback safe)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // IntersectionObserver-driven reveal animations with optional stagger
+        const revealObserver = new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                const el = entry.target;
+                el.classList.add('is-visible');
+                // if element has .stagger, animate children sequentially by CSS delays
+                obs.unobserve(el);
+            });
+        }, { threshold: 0.12 });
+
+        // Observe elements marked to animate
+        document.querySelectorAll('[data-animate]').forEach(el => revealObserver.observe(el));
+
+        // Add data-animate attributes to common sections for default reveals
+        document.querySelectorAll('.section, .portfolio-item, .about-img, .portfolio-info, .contact-info').forEach((el) => {
+            if (!el.hasAttribute('data-animate')) el.setAttribute('data-animate', 'fade-up');
+        });
+
+        // Dropdown toggle (desktop/mobile) - safe guards if missing
+        const dropbtn = document.querySelector('.dropbtn');
+        const dropdownContent = document.querySelector('.dropdown-content');
+        if (dropbtn && dropdownContent) {
+            dropbtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                dropdownContent.classList.toggle('open');
+            });
+            document.addEventListener('click', (e) => {
+                if (!dropbtn.contains(e.target) && !dropdownContent.contains(e.target)) {
+                    dropdownContent.classList.remove('open');
+                }
+            });
+        }
+
+        // Small helper: remove 'no-scroll' on resize to avoid stuck states
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768) document.body.classList.remove('no-scroll');
+        });
+    </script>
+</body>
+
+</html>

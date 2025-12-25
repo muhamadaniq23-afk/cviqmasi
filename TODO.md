@@ -1,0 +1,1 @@
+- [ ] Change footer background color to solid navy blue (#001f3f)
